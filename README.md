@@ -4,6 +4,10 @@
 
 **Use your computer with your hands, from across the room.**<br clear="left">
 
+![An animation of PALMS: a hand points and pinches to tick off a note, takes the window with a fist, throws it away, and scrolls with two fingers](demo.gif)
+
+<sub>An animation, not a recording.</sub>
+
 PALMS sees your hand and your face through the webcam. Point to move the cursor, pinch to click,
 and take hold of a window with your fist: throw it aside to close it, or carry it to your other
 screen. It knows which screen you are looking at.
