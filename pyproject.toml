@@ -1,0 +1,42 @@
+[project]
+name = "palms"
+version = "1.0.0"
+description = "Control your computer with your hands, head and eyes. Free, and local only."
+requires-python = "==3.12.*"
+license = "MIT"
+
+# Exact versions on purpose. MediaPipe after 0.10.21 sends usage statistics to
+# Google with no off switch (github.com/google-ai-edge/mediapipe/issues/6291),
+# so do not raise that pin: tests/test_local_only.py fails if it is.
+dependencies = [
+    "mediapipe==0.10.21",
+    "numpy==1.26.4",
+    "PySide6-Essentials==6.12.1",
+    # The other kind brings a Qt of its own on macOS and Linux, and two of them do not get along.
+    "opencv-contrib-python==4.11.0.86 ; sys_platform == 'win32'",
+    "opencv-contrib-python-headless==4.11.0.86 ; sys_platform != 'win32'",
+    "pyobjc-framework-ApplicationServices==13.1 ; sys_platform == 'darwin'",
+    "pyobjc-framework-Quartz==13.1 ; sys_platform == 'darwin'",
+    "python-xlib==0.33 ; sys_platform == 'linux'",
+    "jeepney==0.9.0 ; sys_platform == 'linux'",
+]
+
+[dependency-groups]
+dev = ["pytest==9.2.0"]
+
+[tool.uv]
+package = false
+default-groups = []
+environments = [
+    "sys_platform == 'win32' and platform_machine == 'AMD64'",
+    "sys_platform == 'darwin' and platform_machine == 'arm64'",
+    "sys_platform == 'darwin' and platform_machine == 'x86_64'",
+    "sys_platform == 'linux' and platform_machine == 'x86_64'",
+]
+# MediaPipe asks for these, but only parts of it that PALMS never loads use them. They are large,
+# and one no longer exists for Macs with an Intel processor.
+exclude-dependencies = ["jax", "jaxlib", "sentencepiece", "sounddevice"]
+override-dependencies = ["opencv-contrib-python==4.11.0.86 ; sys_platform == 'win32'"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

@@ -1,0 +1,13 @@
+# PALMS settings. After a change, start PALMS again.
+
+[cursor]
+speed = 1.0            # 1.5: the cursor goes half as far again for the same hand movement
+
+[scroll]
+speed = 1.0            # the same for pages; which way they go is as set for the touchpad
+
+[camera]
+number = 0             # 0 is the first camera, usually the one in the laptop's lid
+width = 1920           # some cameras show more above and below in a mode such as 2592 x 1944:
+height = 1080          # better if a raised hand leaves the picture, but a little slower
+lens_degrees = 72      # how wide the camera sees, from left to right

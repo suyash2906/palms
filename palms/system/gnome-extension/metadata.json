@@ -1,0 +1,8 @@
+{
+  "uuid": "palms@suyash2906.github.io",
+  "name": "PALMS",
+  "description": "Lets PALMS, and no other program, move the cursor and the windows. PALMS brings it along and does not work without it on Wayland.",
+  "shell-version": ["45", "46", "47", "48", "49", "50"],
+  "url": "https://github.com/suyash2906/palms",
+  "version-name": "1"
+}

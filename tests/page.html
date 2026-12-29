@@ -1,0 +1,49 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>PALMS {}</title>
+<style>
+  body { font: 16px Consolas; margin: 0 }
+  #lines { padding: 70px 20px; white-space: pre; width: 3000px }
+  button { position: fixed; left: 20px; top: 20px; width: 110px; height: 26px; font-size: 13px }
+</style>
+<button>a small button</button>
+<div id="lines"></div>
+<script>
+  // What a mouse does to this page is told in its title, where a test can read it.
+  const seen = { click: 0, double: 0, menu: 0, middle: 0, wheel: [0, 0, 0], zoomed: 0 };
+  const button = document.querySelector("button"), lines = document.querySelector("#lines");
+  lines.textContent = Array.from({ length: 400 }, (_, i) =>
+    String(i).padStart(3, "0") + " alpha bravo charlie delta echo foxtrot golf hotel").join("\n");
+
+  function word(line, name) {                       // its left end, middle and right end
+    const text = lines.firstChild, range = document.createRange();
+    const start = text.data.indexOf(name, text.data.split("\n").slice(0, line).join("\n").length);
+    range.setStart(text, start);
+    range.setEnd(text, start + name.length);
+    const box = range.getBoundingClientRect(), y = box.y + box.height / 2;
+    return [[box.left, y], [box.x + box.width / 2, y], [box.right, y]];
+  }
+  function tell() {
+    seen.chosen = String(getSelection()).slice(0, 200);
+    seen.scrolled = [Math.round(scrollX), Math.round(scrollY)];
+    seen.scale = devicePixelRatio;
+    document.title = "PALMS " + JSON.stringify(seen);
+  }
+  const box = button.getBoundingClientRect();
+  seen.places = { button: [box.x + box.width / 2, box.y + box.height / 2],
+                  charlie: word(6, "charlie"), bravo: word(9, "bravo"), echo: word(11, "echo"),
+                  golf: word(14, "golf") };
+  button.addEventListener("click", () => { seen.click++; tell(); });
+  addEventListener("dblclick", () => { seen.double++; tell(); });
+  addEventListener("contextmenu", e => { seen.menu++; e.preventDefault(); tell(); });
+  addEventListener("mousedown", e => {              // Edge would start to scroll along with it
+    if (e.button === 1) { seen.middle++; e.preventDefault(); tell(); } });
+  addEventListener("mousemove", e => { seen.at = [e.clientX, e.clientY]; tell(); });
+  addEventListener("resize", tell);                 // it is, when it is zoomed
+  addEventListener("wheel", e => {
+    if (e.ctrlKey) { seen.zoomed -= Math.sign(e.deltaY); tell(); return; }
+    seen.wheel = [seen.wheel[0] + 1, seen.wheel[1] + e.deltaX, seen.wheel[2] + e.deltaY]; tell(); });
+  addEventListener("scroll", tell);
+  document.addEventListener("selectionchange", tell);
+  tell();
+</script>
