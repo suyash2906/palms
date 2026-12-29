@@ -145,7 +145,9 @@ def test_paused_while_it_loads_the_camera_stays_off(monkeypatch, tmp_path):
     while not (feed._process and feed._process.is_alive()):
         time.sleep(0.01)
     feed._stop.set()
-    feed._process.join(30)
+    # The feed waits for its process itself. If the test did so too, Linux and macOS would tell
+    # only one of the two how it ended, and not always the test.
+    feed._thread.join(40)
     assert feed._process.exitcode == 0 and not (tmp_path / "note.txt").exists()
 
 
